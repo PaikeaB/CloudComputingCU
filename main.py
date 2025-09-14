@@ -14,6 +14,8 @@ from typing import Optional
 from models.person import PersonCreate, PersonRead, PersonUpdate
 from models.address import AddressCreate, AddressRead, AddressUpdate
 from models.health import Health
+from models.owner import Owner
+from models.pet import Pet
 
 port = int(os.environ.get("FASTAPIPORT", 8000))
 
@@ -158,6 +160,52 @@ def update_person(person_id: UUID, update: PersonUpdate):
     stored.update(update.model_dump(exclude_unset=True))
     persons[person_id] = PersonRead(**stored)
     return persons[person_id]
+
+# -----------------------------------------------------------------------------
+# Owner endpoints
+# -----------------------------------------------------------------------------
+@app.post("/owner", response_model = Owner, status_code = 201)
+def create_owner(owner: Owner):
+    raise HTTPException(status_code=501, detail="Not implemented")
+
+@app.get("/owner", response_model=List[Owner])
+def list_owners():
+    raise HTTPException(status_code=501, detail="Not implemented")
+
+@app.get("/owner/{owner_id}", response_model=Owner)
+def get_owner(owner_id: UUID = Path(..., description="Owner ID")):
+    raise HTTPException(status_code=501, detail="Not implemented")
+
+@app.put("/owner/{owner_id}", response_model=Owner)
+def update_owner(owner_id: UUID, owner: Owner):
+    raise HTTPException(status_code=501, detail="Not implemented")
+
+@app.delete("/owner/{owner_id}", status_code=204)
+def delete_owner(owner_id: UUID):
+    raise HTTPException(status_code=501, detail="Not implemented")
+
+# -----------------------------------------------------------------------------
+# Pet endpoints
+# -----------------------------------------------------------------------------
+@app.post("/pets", response_model=Pet, status_code=201)
+def create_pet(pet: Pet):
+    raise HTTPException(status_code=501, detail="Not implemented")
+
+@app.get("/pets", response_model=List[Pet])
+def list_pets():
+    raise HTTPException(status_code=501, detail="Not implemented")
+
+@app.get("/pets/{pet_id}", response_model=Pet)
+def get_pet(pet_id: UUID = Path(..., description="Pet ID")):
+    raise HTTPException(status_code=501, detail="Not implemented")
+
+@app.put("/pets/{pet_id}", response_model=Pet)
+def update_pet(pet_id: UUID, pet: Pet):
+    raise HTTPException(status_code=501, detail="Not implemented")
+
+@app.delete("/pets/{pet_id}", status_code=204)
+def delete_pet(pet_id: UUID):
+    raise HTTPException(status_code=501, detail="Not implemented")
 
 # -----------------------------------------------------------------------------
 # Root
